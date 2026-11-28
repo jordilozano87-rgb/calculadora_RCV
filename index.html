@@ -170,7 +170,11 @@
 <h2>Cardiopatia i conducció</h2>
 <p class="note">Valoració orientativa segons el resum aportat de l'Ordre PRA/375/2018. Selecciona totes les situacions aplicables. La decisió oficial correspon al centre de reconeixement de conductors i pot requerir informe individualitzat.</p>
 <p class="note"><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481" target="_blank" rel="noopener noreferrer">Consultar el Reglament consolidat al BOE</a></p>
+<div class="grid">
 <div class="field"><label for="drivingGroup">Grup del permís</label><select id="drivingGroup"><option value="">— Selecciona —</option><option value="1">Grup 1 · motocicleta i turisme</option><option value="2">Grup 2 · camió i autobús</option></select></div>
+<div class="field"><label for="drivingUse">Tipus de conducció</label><select id="drivingUse"><option value="">— Selecciona —</option><option value="private">Particular</option><option value="professional">Professional · inclou taxi i VTC</option></select></div>
+</div>
+<p class="note">Per a conducció professional amb permís del grup 1 es mostren preventivament els criteris professionals del resum aportat. Cal confirmar el grup normatiu i els requisits aplicables al centre de reconeixement.</p>
 <fieldset id="drivingConditions" style="border:1px solid #dbe5eb;border-radius:10px;margin:16px 0;padding:12px"><legend>Situacions aplicables</legend>
 <div class="grid">
 <label><input type="checkbox" value="failure"> Insuficiència cardíaca</label>
@@ -498,7 +502,8 @@ const drivingQuestions = {
  resolvedThrombosis: ['La trombosi venosa profunda s’ha resolt?', '']
 };
 function renderDriving() {
- const group=$('drivingGroup').value;
+ const permitGroup=$('drivingGroup').value, use=$('drivingUse').value;
+ const group=permitGroup&&use?(permitGroup==='2'||use==='professional'?'2':'1'):'';
  const selected=[...document.querySelectorAll('#drivingConditions input:checked')].map(el=>el.value);
  const container=$('drivingQuestions');
  const previous=Object.fromEntries([...container.querySelectorAll('input,select')].map(el=>[el.id,el.value]));
@@ -529,11 +534,12 @@ function renderDriving() {
  updateDriving();
 }
 function updateDriving() {
- const group=$('drivingGroup').value;
+ const permitGroup=$('drivingGroup').value, use=$('drivingUse').value;
+ const group=permitGroup&&use?(permitGroup==='2'||use==='professional'?'2':'1'):'';
  const selected=[...document.querySelectorAll('#drivingConditions input:checked')].map(el=>el.value);
  const result=$('drivingResult');result.replaceChildren();
- if(!group||!selected.length){result.textContent='Selecciona el grup i almenys una situació.';return}
- let blocked=false, incomplete=false;
+ if(!group||!selected.length){result.textContent='Selecciona el grup del permís, el tipus de conducció i almenys una situació.';return}
+ let blocked=false, incomplete=permitGroup==='1'&&use==='professional';
  const list=document.createElement('ul');
  for(const id of selected) {
   const d=drivingDefinitions[id], issues=[], unknown=[];
@@ -558,9 +564,16 @@ function updateDriving() {
  }
  const title=document.createElement('strong');
  title.textContent=blocked?'Hi ha criteris del resum no complerts.':incomplete?'Valoració pendent de dades o revisió específica.':'Criteris introduïts del resum complerts; cal valoració oficial.';
- result.append(title,list);
+ result.append(title);
+ if(permitGroup==='1'&&use==='professional') {
+  const note=document.createElement('p');
+  note.textContent='Permís del grup 1 amb conducció professional: s’apliquen de manera orientativa els criteris professionals del resum de 2018. Confirma el grup normatiu i l’aptitud amb el centre de reconeixement.';
+  result.append(note);
+ }
+ result.append(list);
 }
 $('drivingGroup').addEventListener('change',renderDriving);
+$('drivingUse').addEventListener('change',renderDriving);
 $('drivingConditions').addEventListener('change',renderDriving);
 $('drivingQuestions').addEventListener('input',updateDriving);
 $('drivingQuestions').addEventListener('change',updateDriving);
