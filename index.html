@@ -18,7 +18,7 @@
 <main>
 <div class="toolbar"><div class="left"><span class="badge">Càlculs locals, sense servidor</span><span id="storageStatus" class="mini"></span></div><div class="right"><button id="example">Carregar cas d'exemple</button><button id="clear" type="button">Netejar tots els camps</button><button id="saveTop" class="primary" type="button">＋ Guardar resultat</button></div></div>
 <nav class="tabbar" aria-label="Seccions de la calculadora" id="tabs">
-<button data-tab="cv" aria-selected="true">01 · Risc cardiovascular</button><button data-tab="train" aria-selected="false">02 · Entrenament</button><button data-tab="cpet" aria-selected="false">03 · Ergoespirometria</button><button data-tab="scores" aria-selected="false">04 · Scores de risc</button><button data-tab="riskrc" aria-selected="false">05 · Risc programa RC</button><button data-tab="sarc" aria-selected="false">06 · Sarcopènia</button><button data-tab="history" aria-selected="false">07 · Historial <span id="tinyCount">(0)</span></button></nav>
+<button data-tab="cv" aria-selected="true">01 · Risc cardiovascular</button><button data-tab="train" aria-selected="false">02 · Entrenament</button><button data-tab="cpet" aria-selected="false">03 · Ergoespirometria</button><button data-tab="scores" aria-selected="false">04 · Scores de risc</button><button data-tab="riskrc" aria-selected="false">05 · Risc programa RC</button><button data-tab="sarc" aria-selected="false">06 · Sarcopènia</button><button data-tab="driving" aria-selected="false">07 · Conducció</button><button data-tab="history" aria-selected="false">08 · Historial <span id="tinyCount">(0)</span></button></nav>
 
 <section id="cv" class="page active"><p class="intro">Les dades basals i posttractament es desen separadament. Pots modificar les dades compartides aquí o des dels Scores i l’Ergoespirometria: s’actualitzaran arreu. Els resultats no requereixen omplir tots els camps.</p>
 <div class="columns"><div>
@@ -163,6 +163,41 @@
 </div>
 </section>
 
+
+
+<section id="driving" class="page">
+<section class="card">
+<h2>Cardiopatia i conducció</h2>
+<p class="note">Valoració orientativa segons el resum aportat de l'Ordre PRA/375/2018. Selecciona totes les situacions aplicables. La decisió oficial correspon al centre de reconeixement de conductors i pot requerir informe individualitzat.</p>
+<p class="note"><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481" target="_blank" rel="noopener noreferrer">Consultar el Reglament consolidat al BOE</a></p>
+<div class="field"><label for="drivingGroup">Grup del permís</label><select id="drivingGroup"><option value="">— Selecciona —</option><option value="1">Grup 1 · motocicleta i turisme</option><option value="2">Grup 2 · camió i autobús</option></select></div>
+<fieldset id="drivingConditions" style="border:1px solid #dbe5eb;border-radius:10px;margin:16px 0;padding:12px"><legend>Situacions aplicables</legend>
+<div class="grid">
+<label><input type="checkbox" value="failure"> Insuficiència cardíaca</label>
+<label><input type="checkbox" value="valve"> Malaltia valvular</label>
+<label><input type="checkbox" value="pacemaker"> Marcapassos</label>
+<label><input type="checkbox" value="icdPrimary"> DAI · prevenció primària</label>
+<label><input type="checkbox" value="icdSecondary"> DAI · prevenció secundària</label>
+<label><input type="checkbox" value="valveSurgery"> Pròtesi valvular quirúrgica</label>
+<label><input type="checkbox" value="valvePercutaneous"> Pròtesi valvular percutània</label>
+<label><input type="checkbox" value="acs"> Síndrome coronària aguda</label>
+<label><input type="checkbox" value="cabg"> Cirurgia de revascularització</label>
+<label><input type="checkbox" value="pci"> Intervencionisme coronari programat</label>
+<label><input type="checkbox" value="angina"> Angina estable</label>
+<label><input type="checkbox" value="assist"> Assistència circulatòria</label>
+<label><input type="checkbox" value="transplant"> Trasplantament cardíac</label>
+<label><input type="checkbox" value="aneurysm"> Aneurisma de grans vasos</label>
+<label><input type="checkbox" value="venous"> Trombosi venosa profunda</label>
+<label><input type="checkbox" value="arrhythmia"> Trastorn del ritme</label>
+<label><input type="checkbox" value="syncope"> Síncope</label>
+<label><input type="checkbox" value="congenital"> Cardiopatia congènita</label>
+<label><input type="checkbox" value="cardiomyopathy"> Miocardiopatia</label>
+<label><input type="checkbox" value="arterial"> Arteriopatia perifèrica</label>
+</div></fieldset>
+<div id="drivingQuestions"></div>
+<div id="drivingResult" class="info" role="status" aria-live="polite">Selecciona el grup i almenys una situació.</div>
+<p class="note">El resultat es basa en el resum aportat i no incorpora totes les excepcions ni els terminis de revisió de l'Ordre. Consulta la norma completa i valora conjuntament altres malalties i tractaments. Les seleccions no es desen a l'historial.</p>
+</section></section>
 <section id="history" class="page"><section class="card"><h2>Registre de càlculs <span class="count" id="recordCount">0 registres</span></h2><p class="intro">Els casos es guarden en aquest navegador quan està permès. Cada registre inclou tots els camps i els resultats calculats. Pots recuperar-lo, actualitzar-lo, eliminar-lo o exportar-lo. <strong>No introdueixis dades personals identificatives</strong> (NHC, noms, dates de naixement).</p><div class="recordbar"><div class="field"><label for="caseRef">Referència anònima</label><input id="caseRef" type="text" maxlength="70" placeholder="Ex. Cas 01, control 3 mesos..."></div><button class="primary" id="saveHistory">Guardar resultat</button><button id="cancelEdit" hidden>Cancel·lar edició</button></div><p class="status" id="message" role="status" aria-live="polite"></p><div class="toolbar"><div class="left"><button class="primary" id="exportCsv">Exportar tots a CSV (Excel)</button><button id="exportJson">Còpia completa JSON</button><button id="importJson">Importar JSON</button><input type="file" id="jsonFile" accept="application/json,.json" hidden></div><div class="right"><button class="danger" id="deleteAll">Eliminar tots</button></div></div><div class="record-list"><table><thead><tr><th>Desat</th><th>Referència</th><th>IMC</th><th>Reducció LDL</th><th>FC VT1 / VT2</th><th>VO₂ pic (% teòric)</th><th>SCORE2/OP</th><th>PREVENT-CVD 10 a</th><th>Risc RC</th><th>Sarcopènia</th><th>Accions</th></tr></thead><tbody id="recordRows"></tbody></table><div id="emptyHistory" class="emptybar">Encara no hi ha registres guardats.</div></div></section><section class="card"><h2>Exportació</h2><p class="note">El CSV conté una fila per cada registre, amb els camps originals, els resultats i les notes de disponibilitat. Inclou capçalera UTF-8, separador <code>;</code> i decimals amb punt. El JSON permet recuperar o traslladar tots els registres entre navegadors.</p><div class="warning" id="storageWarning" hidden>No hi ha emmagatzematge persistent en aquest navegador. Els registres només es conserven mentre la finestra continuï oberta. Exporta un JSON abans de tancar-la.</div></section></section>
 <section class="card sources"><h2>Fonts i advertiments de la versió 1.4</h2>
 <p><a href="https://doi.org/10.1093/eurjpc/zwae149" target="_blank" rel="noopener">Equacions HR a VT1 / VT2 (2024)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4547190/" target="_blank" rel="noopener">Barron et al., equacions OUES (2015)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3065291/" target="_blank" rel="noopener">Incompetència cronòtropa</a> · <a href="https://academic.oup.com/eurheartj/article/43/3/241/6433491" target="_blank" rel="noopener">Coeficients/recalibratge SCORE2</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8248997/" target="_blank" rel="noopener">SCORE2-OP</a> · <a href="https://professional.heart.org/en/guidelines-and-statements/prevent-calculator" target="_blank" rel="noopener">PREVENT AHA</a> · <a href="https://www.u-prevent.com/calculators" target="_blank" rel="noopener">U-Prevent</a></p>
@@ -422,6 +457,114 @@ function renderHistory(){txt('recordCount',`${records.length} registres`);txt('t
 function download(filename,data,mime){const blob=new Blob([data],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function exportCsv(){if(!records.length)return;const rows=records.map(flatResult),cols=[...new Set(rows.flatMap(Object.keys))];const q=v=>'"'+String(v??'').replace(/"/g,'""').replace(/[\r\n]+/g,' ')+'"';const text='\ufeff'+cols.map(q).join(';')+'\r\n'+rows.map(o=>cols.map(k=>q(o[k])).join(';')).join('\r\n');download('calculadora_cv_registres_'+new Date().toISOString().slice(0,10)+'.csv',text,'text/csv;charset=utf-8')}
 function exportJson(){download('calculadora_cv_backup_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({version:1,exported:new Date().toISOString(),records},null,2),'application/json;charset=utf-8')}
+
+
+const drivingDefinitions = {
+ failure: {label:'Insuficiència cardíaca', checks:['class','syncopeFree','rhythm'], group2:['ef35']},
+ valve: {label:'Malaltia valvular', checks:['class','syncopeFree'], group2:['ef35'], note:'L’estenosi aòrtica greu asimptomàtica en grup 2 requereix FEVE >55% i ergometria normal. Valora expressament aquesta excepció.'},
+ pacemaker: {label:'Marcapassos', weeks:[2,4]},
+ icdPrimary: {label:'DAI en prevenció primària', weeks:[2,null]},
+ icdSecondary: {label:'DAI en prevenció secundària', weeks:[12,null], checks:['noShock'] , note:'El resum indica tres mesos sense descàrregues ni recurrències. El termini de 12 setmanes és una aproximació. Confirma els tres mesos naturals.'},
+ valveSurgery: {label:'Pròtesi valvular quirúrgica', weeks:[6,12], checks:['class','syncopeFree','rhythm'], group2:['ef35'], note:'El grup 2 requereix tres mesos. Les 12 setmanes són una aproximació; confirma els tres mesos naturals.'},
+ valvePercutaneous: {label:'Pròtesi valvular percutània', weeks:[4,4], checks:['class','syncopeFree','rhythm'], group2:['ef35'], note:'El termini indicat és un mes. Les quatre setmanes són una aproximació; confirma el mes natural.'},
+ acs: {label:'Síndrome coronària aguda', weeks:[3,6], group2:['stressNegative','ef40']},
+ cabg: {label:'Cirurgia de revascularització', weeks:[6,12], checks:['noSymptoms'], group2:['stressNegative','ef40'], note:'El grup 2 requereix tres mesos. Les 12 setmanes són una aproximació; confirma els tres mesos naturals.'},
+ pci: {label:'Intervencionisme coronari programat', weeks:[1,4], group1:['noRestAngina'], group2:['stressNegative','ef40']},
+ angina: {label:'Angina estable', group1:['noRestAngina'], group2:['noSymptoms','noInducedIschemia']},
+ assist: {label:'Assistència circulatòria', checks:['classAssist','noVentricularArrhythmia'], prohibitedGroup2:true},
+ transplant: {label:'Trasplantament cardíac', checks:['classAssist'], prohibitedGroup2:true},
+ aneurysm: {label:'Aneurisma de grans vasos', checks:['noSurgeryIndication']},
+ venous: {label:'Trombosi venosa profunda', checks:['resolvedThrombosis']},
+ arrhythmia: {label:'Trastorn del ritme', manual:true, note:'El resum diferencia tipus d’arítmia, símptomes, síncope i tractament. Cal revisar el criteri específic amb cardiologia.'},
+ syncope: {label:'Síncope', manual:true, note:'El resum recull sis mesos sense recurrències al grup 1 i criteris específics per al síncope reflex recurrent al grup 2, incloses excepcions. Cal valoració individual.'},
+ congenital: {label:'Cardiopatia congènita', manual:true, note:'El resum indica la necessitat d’un informe favorable de cardiologia.'},
+ cardiomyopathy: {label:'Miocardiopatia', manual:true, note:'Els criteris depenen del tipus de miocardiopatia i dels factors de risc. Cal informe individualitzat.'},
+ arterial: {label:'Arteriopatia perifèrica', manual:true, note:'Cal valorar cardiopatia isquèmica associada i estenosi carotídia simptomàtica.'}
+};
+const drivingQuestions = {
+ class: ['Classe funcional NYHA compleix el límit?','Grup 1: I–III. Grup 2: I–II.'],
+ classAssist: ['Classe funcional NYHA I o II?', ''],
+ syncopeFree: ['Absència de síncope?', ''],
+ rhythm: ['Arrítmies controlades?', ''],
+ ef35: ['FEVE superior al 35%?', ''],
+ ef40: ['FEVE superior al 40%?', ''],
+ stressNegative: ['Prova d’esforç negativa?', ''],
+ noShock: ['Sense descàrregues ni recurrències en els últims tres mesos?', ''],
+ noSymptoms: ['Sense símptomes?', ''],
+ noRestAngina: ['Sense angina en repòs ni amb petits esforços?', ''],
+ noInducedIschemia: ['Sense isquèmia greu ni arrítmies induïdes per l’esforç?', ''],
+ noVentricularArrhythmia: ['Sense antecedents d’arítmies ventriculars?', ''],
+ noSurgeryIndication: ['L’aneurisma no té indicació quirúrgica per dimensions o creixement?', ''],
+ resolvedThrombosis: ['La trombosi venosa profunda s’ha resolt?', '']
+};
+function renderDriving() {
+ const group=$('drivingGroup').value;
+ const selected=[...document.querySelectorAll('#drivingConditions input:checked')].map(el=>el.value);
+ const container=$('drivingQuestions');
+ const previous=Object.fromEntries([...container.querySelectorAll('input,select')].map(el=>[el.id,el.value]));
+ const keys=new Set();
+ for(const id of selected) {
+  const d=drivingDefinitions[id];
+  for(const key of [...(d.checks||[]),...(group==='1'?(d.group1||[]):group==='2'?(d.group2||[]):[])]) keys.add(key);
+ }
+ container.replaceChildren();
+ for(const key of keys) {
+  const field=document.createElement('div');field.className='field';
+  const label=document.createElement('label');label.htmlFor='drive_'+key;label.textContent=drivingQuestions[key][0];
+  const select=document.createElement('select');select.id=label.htmlFor;
+  for(const [value,text] of [['','— No consta —'],['yes','Sí'],['no','No']]) select.add(new Option(text,value));
+  select.value=previous[select.id]||'';
+  field.append(label,select);
+  if(drivingQuestions[key][1]) {const small=document.createElement('small');small.textContent=drivingQuestions[key][1];field.append(small)}
+  container.append(field);
+ }
+ for(const id of selected) {
+  const d=drivingDefinitions[id];
+  if(!d.weeks) continue;
+  const field=document.createElement('div');field.className='field';
+  const label=document.createElement('label');label.htmlFor='drive_time_'+id;label.textContent='Setmanes transcorregudes · '+d.label;
+  const input=document.createElement('input');input.type='number';input.min='0';input.step='any';input.id=label.htmlFor;input.value=previous[input.id]||'';
+  field.append(label,input);container.append(field);
+ }
+ updateDriving();
+}
+function updateDriving() {
+ const group=$('drivingGroup').value;
+ const selected=[...document.querySelectorAll('#drivingConditions input:checked')].map(el=>el.value);
+ const result=$('drivingResult');result.replaceChildren();
+ if(!group||!selected.length){result.textContent='Selecciona el grup i almenys una situació.';return}
+ let blocked=false, incomplete=false;
+ const list=document.createElement('ul');
+ for(const id of selected) {
+  const d=drivingDefinitions[id], issues=[], unknown=[];
+  if(group==='2'&&(d.prohibitedGroup2 || (d.weeks && d.weeks[1]===null))) issues.push('El resum indica que no es permet al grup 2.');
+  if(d.weeks && d.weeks[Number(group)-1]!==null) {
+   const raw=$('drive_time_'+id).value, weeks=Number(raw), required=d.weeks[Number(group)-1];
+   if(raw===''||!Number.isFinite(weeks)||weeks<0) unknown.push('Indica les setmanes transcorregudes.');
+   else if(weeks<required) issues.push('No s’ha assolit el termini indicat de '+required+' setmanes.');
+  }
+  for(const key of [...(d.checks||[]),...(group==='1'?(d.group1||[]):(d.group2||[]))]) {
+   const value=$('drive_'+key).value;
+   if(value==='no') issues.push('Criteri no complert: '+drivingQuestions[key][0]);
+   if(!value) unknown.push('Pendent: '+drivingQuestions[key][0]);
+  }
+  if(d.manual) unknown.push('Requereix valoració individual del criteri específic.');
+  if(d.note) unknown.push(d.note);
+  blocked ||= issues.length>0; incomplete ||= unknown.length>0;
+  const li=document.createElement('li');
+  li.textContent=d.label+': '+[...issues,...unknown].join(' ') || d.label;
+  if(!issues.length&&!unknown.length) li.textContent=d.label+': criteris del resum introduïts complerts.';
+  list.append(li);
+ }
+ const title=document.createElement('strong');
+ title.textContent=blocked?'Hi ha criteris del resum no complerts.':incomplete?'Valoració pendent de dades o revisió específica.':'Criteris introduïts del resum complerts; cal valoració oficial.';
+ result.append(title,list);
+}
+$('drivingGroup').addEventListener('change',renderDriving);
+$('drivingConditions').addEventListener('change',renderDriving);
+$('drivingQuestions').addEventListener('input',updateDriving);
+$('drivingQuestions').addEventListener('change',updateDriving);
+
 function switchTab(id){for(const el of document.querySelectorAll('.page'))el.classList.toggle('active',el.id===id);for(const el of document.querySelectorAll('#tabs button'))el.setAttribute('aria-selected',String(el.dataset.tab===id))}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)switchTab(b.dataset.tab)});
 document.addEventListener('input',onSharedEdit);
